@@ -1,0 +1,94 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-07T16:45:04.618752076Z",
+  "total_tasks": 7,
+  "completed_tasks": 2,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "database",
+      "type": "model",
+      "title": "User Model",
+      "description": "SQLite schema for User table with fields: id (TEXT PRIMARY KEY), username (TEXT UNIQUE), email (TEXT UNIQUE), password (TEXT), created_at (DATETIME), updated_at (DATETIME). Create indexes on username and email columns.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/User.go"
+    },
+    {
+      "id": "task_002",
+      "category": "backend",
+      "type": "api",
+      "title": "Login API",
+      "description": "POST /api/auth/login handler. Accept JSON body with username and password. Validate credentials against User table, bcrypt compare password, generate JWT token on success, return JSON with token and user object {id, username, email}. Return 401 on invalid credentials.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/api/auth.go"
+    },
+    {
+      "id": "task_003",
+      "category": "frontend",
+      "type": "component",
+      "title": "TaskCheckbox Component",
+      "description": "Reusable checkbox styled as a task completion checkbox. Props: checked (bool), onChange (func), label (string). Renders a square checkbox with a checkmark icon when checked. Minimal monochrome styling with Tailwind.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/TaskCheckbox.jsx"
+    },
+    {
+      "id": "task_004",
+      "category": "frontend",
+      "type": "component",
+      "title": "TaskCard Component",
+      "description": "Reusable card component styled like a task item. Props: children (node), completed (bool), priority (string). Renders a white card with subtle border, optional completed state styling, and priority indicator. Uses Tailwind for minimalist design.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/TaskCard.jsx"
+    },
+    {
+      "id": "task_005",
+      "category": "frontend",
+      "type": "component",
+      "title": "LoginForm Component",
+      "description": "Page-specific login form with to-do themed styling. Props: onSubmit (func), loading (bool), error (string). Renders username and password inputs styled as task card fields with TaskCheckbox for 'Remember me'. Submits {username, password} to onSubmit.",
+      "status": "pending",
+      "dependencies": [
+        "task_003",
+        "task_004"
+      ],
+      "file_path": "frontend/src/components/LoginForm.jsx"
+    },
+    {
+      "id": "task_006",
+      "category": "frontend",
+      "type": "page",
+      "title": "Login Page",
+      "description": "Root route '/' page. Contains Hero section with large checklist illustration and app title 'TaskFlow Login', LoginForm centered as a task card, decorative task list elements around the form. Uses TaskCheckbox and TaskCard components. Calls POST /api/auth/login on form submit, stores JWT token in localStorage, redirects to dashboard (mock) on success.",
+      "status": "completed",
+      "dependencies": [
+        "task_002",
+        "task_005"
+      ],
+      "file_path": "frontend/src/pages/Login.jsx",
+      "started_at": "2026-02-07T16:45:08.52515095Z",
+      "completed_at": "2026-02-07T16:45:24.130671669Z"
+    },
+    {
+      "id": "task_007",
+      "category": "frontend",
+      "type": "page",
+      "title": "App.jsx",
+      "description": "React entry point. Sets up React Router with single route '/' rendering Login page. Provides global monochrome minimalist theme via Tailwind. Knows entire system: frontend pages [Login], components [LoginForm, TaskCheckbox, TaskCard], backend API POST /api/auth/login, database model User(id,username,email,password,created_at,updated_at).",
+      "status": "completed",
+      "dependencies": [
+        "task_006"
+      ],
+      "file_path": "frontend/src/App.jsx",
+      "started_at": "2026-02-07T16:45:24.292960595Z",
+      "completed_at": "2026-02-07T16:45:26.601450908Z"
+    }
+  ]
+}

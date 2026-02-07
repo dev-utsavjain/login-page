@@ -1,0 +1,158 @@
+{
+  "project_metadata": {
+    "project_name": "TaskFlow Login",
+    "project_type": "authentication",
+    "description": "A minimal to-do themed login application with single-page authentication interface styled around productivity and task management aesthetics.",
+    "core_purpose": "Provides a clean, task-inspired login interface for to-do or productivity applications",
+    "target_audience": "Users of productivity and task management applications",
+    "key_features": ["To-do themed login interface", "Username/email authentication", "Task-inspired visual design", "Clean minimal layout"]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Login",
+        "route": "/",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Primary authentication page with to-do themed styling",
+        "sections": ["Hero", "Login Form", "Task-inspired Elements"],
+        "content_notes": "Hero section with large task checklist illustration and app title. Login form styled as a task card with checkbox-style input fields. Decorative task list elements around the form showing completed and pending tasks. Clean white background with subtle task-related icons and productivity-themed illustrations.",
+        "data_needs": ["/api/auth/login"],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "top",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": []
+    },
+    "theme": {
+      "design_dna": "MINIMALIST_MONOCHROME",
+      "color_scheme": "light",
+      "primary_color": "#000000",
+      "secondary_color": "#FFFFFF",
+      "accent_color": "#000000",
+      "font_family": "sans",
+      "border_radius": "none",
+      "shadow_style": "none",
+      "animation_style": "minimal",
+      "interaction_style": "subtle"
+    },
+    "components": [
+      {
+        "component_name": "LoginForm",
+        "type": "page-specific",
+        "used_on": ["Login"],
+        "purpose": "Authentication form with to-do themed styling",
+        "props": ["onSubmit", "loading", "error"]
+      },
+      {
+        "component_name": "TaskCheckbox",
+        "type": "shared",
+        "used_on": ["Login"],
+        "purpose": "Checkbox component styled as task completion element",
+        "props": ["checked", "onChange", "label"]
+      },
+      {
+        "component_name": "TaskCard",
+        "type": "shared",
+        "used_on": ["Login"],
+        "purpose": "Card component styled like a task item",
+        "props": ["children", "completed", "priority"]
+      }
+    ],
+    "layout": {
+      "has_header": false,
+      "has_footer": false,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "normal",
+      "footer_links": []
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "purpose": "Authenticate user with username/email and password",
+        "request_body": {
+          "username": "string",
+          "password": "string"
+        },
+        "response": {
+          "token": "string",
+          "user": {
+            "id": "string",
+            "username": "string",
+            "email": "string"
+          }
+        },
+        "auth": false,
+        "used_by": ["Login"]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "User",
+          "fields": {
+            "id": "string",
+            "username": "string",
+            "email": "string",
+            "password": "string",
+            "created_at": "datetime",
+            "updated_at": "datetime"
+          },
+          "relationships": [],
+          "indexes": ["username", "email"]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "jwt",
+      "providers": ["email"],
+      "protected_apis": []
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": ""
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^18.2.0",
+        "react-dom@^18.2.0",
+        "react-router-dom@^6.15.0",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    "backend": {
+      "framework": "Standard Library",
+      "database": "SQLite",
+      "orm": "none",
+      "auth": "JWT",
+      "dependencies": [
+        "github.com/golang-jwt/jwt/v5",
+        "golang.org/x/crypto/bcrypt",
+        "github.com/mattn/go-sqlite3"
+      ]
+    }
+  }
+}
